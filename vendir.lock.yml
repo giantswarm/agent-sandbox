@@ -2,20 +2,18 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'build(deps): bump the gomod-dependencies group across 2 directories
-        with 14 updates (#1937)...'
-      sha: a502928b6eff4a17013d24e9c5481d79e99bcdd5
+      commitTitle: 'fix(python-sdk): cancel the async watch when the loop exits (#2482)...'
+      sha: 6e91e34a435c820b91ca3130741d66e4a1c288ce
       tags:
-      - v1.0.8
+      - v1.0.13
     path: .
   path: helm/agent-sandbox/charts/agent-sandbox
 - contents:
   - git:
-      commitTitle: 'build(deps): bump the gomod-dependencies group across 2 directories
-        with 14 updates (#1937)...'
-      sha: a502928b6eff4a17013d24e9c5481d79e99bcdd5
+      commitTitle: 'fix(python-sdk): cancel the async watch when the loop exits (#2482)...'
+      sha: 6e91e34a435c820b91ca3130741d66e4a1c288ce
       tags:
-      - v1.0.8
+      - v1.0.13
     path: .
   path: helm/agent-sandbox/crds
 kind: LockConfig
