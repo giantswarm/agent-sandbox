@@ -2,20 +2,18 @@ apiVersion: vendir.k14s.io/v1alpha1
 directories:
 - contents:
   - git:
-      commitTitle: 'build(deps): bump the gomod-dependencies group across 2 directories
-        with 14 updates (#1937)...'
-      sha: a502928b6eff4a17013d24e9c5481d79e99bcdd5
+      commitTitle: 'site: publish agents-net-dra example on docs site (#2602)...'
+      sha: 1f2d5c53f9a2b70500358ca7b178ac7684625a88
       tags:
-      - v1.0.8
+      - v1.0.14
     path: .
   path: helm/agent-sandbox/charts/agent-sandbox
 - contents:
   - git:
-      commitTitle: 'build(deps): bump the gomod-dependencies group across 2 directories
-        with 14 updates (#1937)...'
-      sha: a502928b6eff4a17013d24e9c5481d79e99bcdd5
+      commitTitle: 'site: publish agents-net-dra example on docs site (#2602)...'
+      sha: 1f2d5c53f9a2b70500358ca7b178ac7684625a88
       tags:
-      - v1.0.8
+      - v1.0.14
     path: .
   path: helm/agent-sandbox/crds
 kind: LockConfig
