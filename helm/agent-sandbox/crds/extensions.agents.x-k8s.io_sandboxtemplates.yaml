@@ -16,7 +16,15 @@ spec:
     singular: sandboxtemplate
   scope: Namespaced
   versions:
-  - name: v1beta1
+  - additionalPrinterColumns:
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    - jsonPath: .spec.podTemplate.spec.runtimeClassName
+      name: Runtime
+      priority: 1
+      type: string
+    name: v1beta1
     schema:
       openAPIV3Schema:
         properties:
@@ -232,6 +240,15 @@ spec:
                 - Managed
                 - Unmanaged
                 type: string
+              persistentVolumeClaimRetentionPolicy:
+                properties:
+                  whenDeleted:
+                    default: Delete
+                    enum:
+                    - Delete
+                    - Retain
+                    type: string
+                type: object
               podTemplate:
                 properties:
                   metadata:
@@ -4165,6 +4182,7 @@ spec:
                             type: string
                           type: object
                         name:
+                          maxLength: 63
                           type: string
                       type: object
                     spec:
@@ -4258,8 +4276,18 @@ spec:
                   required:
                   - spec
                   type: object
+                  x-kubernetes-validations:
+                  - message: metadata.name must not be empty
+                    rule: has(self.metadata) && has(self.metadata.name) && size(self.metadata.name)
+                      > 0
+                maxItems: 128
                 type: array
                 x-kubernetes-list-type: atomic
+                x-kubernetes-validations:
+                - message: volumeClaimTemplates names must be unique
+                  rule: self.all(a, !has(a.metadata) || !has(a.metadata.name) || self.exists_one(b,
+                    has(b.metadata) && has(b.metadata.name) && b.metadata.name ==
+                    a.metadata.name))
               volumeClaimTemplatesPolicy:
                 default: Disallowed
                 enum:
@@ -4275,3 +4303,4 @@ spec:
         type: object
     served: true
     storage: true
+    subresources: {}
