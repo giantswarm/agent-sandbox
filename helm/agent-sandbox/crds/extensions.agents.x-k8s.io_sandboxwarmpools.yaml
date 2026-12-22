@@ -4,6 +4,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     controller-gen.kubebuilder.io/version: v0.21.0
+    helm.sh/resource-policy: keep
   name: sandboxwarmpools.extensions.agents.x-k8s.io
 spec:
   group: extensions.agents.x-k8s.io
@@ -23,13 +24,13 @@ spec:
     - jsonPath: .spec.replicas
       name: Desired
       type: integer
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
     - jsonPath: .spec.sandboxTemplateRef.name
       name: Template
       priority: 1
       type: string
-    - jsonPath: .metadata.creationTimestamp
-      name: Age
-      type: date
     name: v1beta1
     schema:
       openAPIV3Schema:
@@ -42,6 +43,10 @@ spec:
             type: object
           spec:
             properties:
+              readinessGracePeriodSeconds:
+                format: int32
+                minimum: 30
+                type: integer
               replicas:
                 default: 1
                 format: int32
