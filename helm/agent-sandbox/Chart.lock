@@ -1,6 +1,6 @@
 dependencies:
 - name: agent-sandbox
   repository: file://charts/agent-sandbox
-  version: 0.1.3
-digest: sha256:b4cdb2546e59aec9f118377059bcc850e945555a488ef5fe32250539bba10557
-generated: "2026-10-23T06:56:58.367508352+02:00"
+  version: 0.1.9
+digest: sha256:27fee829cc5dde1fbd918c8fcf436d05ffa652a677c4cceca63a1a95fa7ac524
+generated: "2026-12-22T16:03:02.648436996+01:00"
